@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safemate</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styles - Pink Gradient Background */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        header h1 {
+            color: #ec4899;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        /* Header - Logout button positioned right */
+        .header-right {
+            position: absolute;
+            right: 20px;
+        }
+
+        /* Logout Button */
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Container */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Role Card */
+        .role-card {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .role-card:hover {
+            border-color: rgba(236, 72, 153, 0.5);
+            background: #fff;
+        }
+
+        /* Role Icon */
+        .role-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-right: 20px;
+        }
+
+        .role-info h3 {
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .role-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Login Card */
+        .login-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: #333;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #555;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ec4899;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Switch Link */
+        .switch-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .switch-link a {
+            color: #ec4899;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard h2 {
+            color: white;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-section {
+            margin-bottom: 25px;
+        }
+
+        .dashboard-section h3 {
+            color: #333;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-card h4 {
+            color: #be185d;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ec4899;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* Availability Toggle */
+        .availability-toggle {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 12px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+
+        .availability-status {
+            font-weight: 500;
+            color: #10b981;
+        }
+
+        .availability-status.offline {
+            color: #ef4444;
+        }
+
+        /* Request Card */
+        .request-card {
+            border-left: 4px solid #ec4899;
+            background: #fdf2f8;
+        }
+
+        .request-card .route {
+            color: #555;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .request-card .meta {
+            color: #888;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        .request-card .price {
+            color: #ec4899;
+            font-weight: 600;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .accept-btn,
+        .decline-btn {
+            flex: 1;
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .accept-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .decline-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        /* Completed Card */
+        .completed-card {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+        }
+
+        /* Review Card */
+        .review-card {
+            border-left: 4px solid #ec4899;
+            background: #fdf2f8;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .review-card h4 {
+            color: #ec4899;
+            margin-bottom: 8px;
+        }
+
+        .review-card p {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .review-card small {
+            color: #888;
+        }
+
+        /* Write Review Section */
+        .write-review {
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+
+        .write-review h4 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Service Grid */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .service-card h4 {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .service-card .service-type {
+            color: #ec4899;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .booking-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        /* Planner Form */
+        .planner-form {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .planner-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .planner-form select,
+        .planner-form input {
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .planner-form select:focus,
+        .planner-form input:focus {
+            outline: none;
+            border-color: #ec4899;
+        }
+
+        /* Place Card */
+        .place-card {
+            background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+            border-left: 4px solid #ec4899;
+        }
+
+        .place-card h4 {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .place-card .rating {
+            color: #ec4899;
+            font-weight: 600;
+        }
+
+        .place-card .reviews-count {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .place-card .comment {
+            color: #555;
+            font-style: italic;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .place-card .safe-badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        /* Tour Card */
+        .tour-card {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+
+        .tour-card h4 {
+            color: #92400e;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .tour-card .tour-meta {
+            color: #b45309;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        .tour-card .price {
+            color: #d97706;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid #ec4899;
+            border-radius: 25px;
+            color: #ec4899;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: #fce7f3;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            border-color: transparent;
+        }
+
+        .tab-content {
+            display: block;
+        }
+
+        /* Toilet Card */
+        .toilet-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #06b6d4;
+        }
+
+        .toilet-card h4 {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .toilet-card .toilet-type {
+            color: #0891b2;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .toilet-card .toilet-address {
+            color: #666;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .toilet-card .toilet-distance {
+            color: #10b981;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .toilet-card .toilet-rating {
+            color: #f59e0b;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+
+        .toilet-card .clean-badge {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        .toilet-card .women-only-badge {
+            display: inline-block;
+            background: #fce7f3;
+            color: #be185d;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 8px;
+            margin-left: 8px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .planner-form .form-row {
+                grid-template-columns: 1fr;
+            }
+            .tab-nav {
+                justify-content: center;
+            }
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Safemate</h1>
+        <div class="header-right">
+            <button class="logout-btn hidden" id="logoutBtn" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Home Page - Role Selection -->
+    <div class="container" id="home">
+        <h1 class="page-title">Choose Your Role</h1>
+        
+        <div class="card role-card" onclick="showLogin('traveler')">
+            <div class="role-icon">1</div>
+            <div class="role-info">
+                <h3>Traveling Woman</h3>
+                <p>Plan safe trips, book cabs, hotels & guides</p>
+            </div>
+        </div>
+
+        <div class="card role-card" onclick="showLogin('driver')">
+            <div class="role-icon">2</div>
+            <div class="role-info">
+                <h3>Women Driver</h3>
+                <p>Accept ride requests and earn money</p>
+            </div>
+        </div>
+
+        <div class="card role-card" onclick="showLogin('guide')">
+            <div class="role-icon">3</div>
+            <div class="role-info">
+                <h3>Lady Travel Guide</h3>
+                <p>Manage tours and guide travelers</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div class="container hidden" id="loginPage">
+        <div class="login-card">
+            <h2 id="authTitle">Welcome Back</h2>
+            
+            <!-- Login Form -->
+            <div id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                </div>
+                <button class="submit-btn" onclick="login()">Login</button>
+                <p class="switch-link">
+                    New here? <a href="#" onclick="showSignup()">Create Account</a>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="hidden">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" id="signupPhone" placeholder="10-digit number">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create password">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" placeholder="Confirm password">
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="signupRole" onchange="showVerificationField()">
+                        <option value="traveler">Traveling Woman</option>
+                        <option value="driver">Women Driver</option>
+                        <option value="guide">Lady Travel Guide</option>
+                    </select>
+                </div>
+                
+                <!-- Traveler Verification - Aadhar or Passport -->
+                <div id="travelerVerification" class="form-group hidden">
+                    <label>ID Verification</label>
+                    <select id="travelerIdType" style="margin-bottom:10px;">
+                        <option value="aadhar">Aadhar Card</option>
+                        <option value="passport">Passport</option>
+                    </select>
+                    <input type="text" id="signupTravelerId" placeholder="Enter your ID number">
+                    <small style="color:#666;font-size:12px;">For verification purposes</small>
+                </div>
+                
+                <!-- Driver Verification - Driving License -->
+                <div id="driverVerification" class="form-group hidden">
+                    <label>Driving License Number</label>
+                    <input type="text" id="signupDrivingLicense" placeholder="Enter your driving license number">
+                    <small style="color:#666;font-size:12px;">For verification purposes</small>
+                </div>
+                
+                <!-- Guide Verification - Aadhar Card -->
+                <div id="guideVerification" class="form-group hidden">
+                    <label>Aadhar Card Number</label>
+                    <input type="text" id="signupAadhar" placeholder="Enter your Aadhar card number">
+                    <small style="color:#666;font-size:12px;">For verification purposes</small>
+                </div>
+                
+                <button class="submit-btn" onclick="signup()">Create Account</button>
+                <p class="switch-link">
+                    Have account? <a href="#" onclick="showLoginForm()">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Traveler Dashboard -->
+    <div class="dashboard hidden" id="travelerDashboard">
+        <h2>Traveler Dashboard</h2>
+        
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="showTravelerTab('planTrip')">Plan Your Trip</button>
+            <button class="tab-btn" onclick="showTravelerTab('bookCab')">Book a Cab</button>
+            <button class="tab-btn" onclick="showTravelerTab('bookHotel')">Hotels & PG</button>
+            <button class="tab-btn" onclick="showTravelerTab('travelPartner')">Travel Partner</button>
+            <button class="tab-btn" onclick="showTravelerTab('travelGuide')">Travel Guide</button>
+            <button class="tab-btn" onclick="showTravelerTab('nearbyToilets')">🚽 Nearby Toilets</button>
+        </div>
+        
+        <!-- Tab: Plan Your Trip -->
+        <div id="tab-planTrip" class="tab-content">
+            <div class="dashboard-section">
+                <h3>Plan Your Trip</h3>
+                <div class="planner-form">
+                    <div class="form-row">
+                        <select id="tripDestination">
+                            <option>Pondicherry</option>
+                            <option>Coorg</option>
+                            <option>Jaipur</option>
+                        </select>
+                        <select id="tripInterest">
+                            <option>Nature</option>
+                            <option>Adventure</option>
+                            <option>Cafes</option>
+                            <option>Shopping</option>
+                        </select>
+                    </div>
+                    <input type="date" id="tripDate" style="padding:12px;border:2px solid #e5e7eb;border-radius:10px;margin-bottom:15px;width:100%">
+                    <button class="submit-btn" onclick="createTrip()">Get Recommendations</button>
+                    <div id="recommendations" class="hidden" style="margin-top:20px"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab: Book a Cab -->
+        <div id="tab-bookCab" class="tab-content hidden">
+            <div class="dashboard-section">
+                <h3>Book a Cab</h3>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <h4>Priya Singh</h4>
+                        <p class="service-type">Sedan • Bangalore</p>
+                        <p>⭐ 4.8 • 125 rides</p>
+                        <button class="booking-btn">Request Ride</button>
+                    </div>
+                    <div class="service-card">
+                        <h4>Sneha Reddy</h4>
+                        <p class="service-type">SUV • Chennai</p>
+                        <p>⭐ 4.9 • 89 rides</p>
+                        <button class="booking-btn">Request Ride</button>
+                    </div>
+                    <div class="service-card">
+                        <h4>Anita Menon</h4>
+                        <p class="service-type">Sedan • Jaipur</p>
+                        <p>⭐ 4.7 • 98 rides</p>
+                        <button class="booking-btn">Request Ride</button>
+                    </div>
+                    <div class="service-card">
+                        <h4>Kavitha R</h4>
+                        <p class="service-type">SUV • Pondicherry</p>
+                        <p>⭐ 4.9 • 156 rides</p>
+                        <button class="booking-btn">Request Ride</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab: Hotels & PG -->
+        <div id="tab-bookHotel" class="tab-content hidden">
+            <div class="dashboard-section">
+                <h3>Hotels & PG</h3>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <h4>SafeStay Hotel</h4>
+                        <p class="service-type">Women Friendly</p>
+                        <p>📍 Pondicherry</p>
+                        <p>⭐ 4.8 • 89 reviews</p>
+                        <button class="booking-btn">Book Now</button>
+                    </div>
+                    <div class="service-card">
+                        <h4>Comfort PG</h4>
+                        <p class="service-type">Women Only</p>
+                        <p>📍 Jaipur</p>
+                        <p>⭐ 4.7 • 56 reviews</p>
+                        <button class="booking-btn">Book Now</button>
+                    </div>
+                    <div class="service-card">
+                        <h4>Her Heaven Stay</h4>
+                        <p class="service-type">Women Only</p>
+                        <p>📍 Coorg</p>
+                        <p>⭐ 4.9 • 78 reviews</p>
+                        <button class="booking-btn">Book Now</button>
+                    </div>
+                    <div class="service-card">
+                        <h4>Ladies Lodge</h4>
+                        <p class="service-type">Women Friendly</p>
+                        <p>📍 Bangalore</p>
+                        <p>⭐ 4.6 • 45 reviews</p>
+                        <button class="booking-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab: Travel Partner -->
+        <div id="tab-travelPartner" class="tab-content hidden">
+            <div class="dashboard-section">
+                <h3>Find Travel Partner</h3>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <h4>Coorg Trip - 15 July</h4>
+                        <p class="service-type">Nature Trek</p>
+                        <p>👤 2 women going</p>
+                        <p>📍 Starting from Bangalore</p>
+                        <button class="booking-btn">Join Trip</button>
+                    </div>
+                    <div class="service-card">
+                        <h4>Goa Beach Tour</h4>
+                        <p class="service-type">Beach Vacation</p>
+                        <p>👤 5 women joined</p>
+                        <p>📍 Starting from Mumbai</p>
+                        <button class="booking-btn">Join Group</button>
+                    </div>
+                    <div class="service-card">
+                        <h4>Jaipur Weekend Getaway</h4>
+                        <p class="service-type">Heritage Tour</p>
+                        <p>👤 3 women going</p>
+                        <p>📍 Starting from Delhi</p>
+                        <button class="booking-btn">Join Trip</button>
+                    </div>
+                    <div class="service-card">
+                        <h4>Pondicherry Solo Trip</h4>
+                        <p class="service-type">Relaxation</p>
+                        <p>👤 1 woman looking</p>
+                        <p>📍 Starting from Chennai</p>
+                        <button class="booking-btn">Join Trip</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab: Travel Guide -->
+        <div id="tab-travelGuide" class="tab-content hidden">
+            <div class="dashboard-section">
+                <h3>Travel Guides</h3>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <h4>Anjali Sharma</h4>
+                        <p class="service-type">Jaipur Heritage Tours</p>
+                        <p>⭐ 4.9 • 67 reviews</p>
+                        <button class="booking-btn">Request Guide</button>
+                    </div>
+                    <div class="service-card">
+                        <h4>Meera Nair</h4>
+                        <p class="service-type">Coorg Nature Guide</p>
+                        <p>⭐ 4.8 • 45 reviews</p>
+                        <button class="booking-btn">Request Guide</button>
+                    </div>
+                    <div class="service-card">
+                        <h4>Priya Venkatesh</h4>
+                        <p class="service-type">Pondicherry Beach Tours</p>
+                        <p>⭐ 4.9 • 89 reviews</p>
+                        <button class="booking-btn">Request Guide</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reviews -->
+            <div class="dashboard-section">
+                <h3>⭐ Reviews</h3>
+                <div id="reviewsList"></div>
+                
+                <div class="write-review">
+                    <h4>Write a Review</h4>
+                    <input type="text" id="reviewerName" placeholder="Your Name" style="padding:12px;border:2px solid #e5e7eb;border-radius:10px;margin-bottom:12px;width:100%">
+                    <select id="reviewService" style="padding:12px;border:2px solid #e5e7eb;border-radius:10px;margin-bottom:12px;width:100%">
+                        <option>Destination</option>
+                        <option>Cab Service</option>
+                        <option>Hotel/PG</option>
+                        <option>Travel Guide</option>
+                    </select>
+                    <select id="reviewRating" style="padding:12px;border:2px solid #e5e7eb;border-radius:10px;margin-bottom:12px;width:100%">
+                        <option>⭐⭐⭐⭐⭐ Excellent</option>
+                        <option>⭐⭐⭐⭐ Good</option>
+                        <option>⭐⭐⭐ Average</option>
+                        <option>⭐⭐ Poor</option>
+                        <option>⭐ Very Poor</option>
+                    </select>
+                    <textarea id="reviewText" placeholder="Share your experience..." style="width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:10px;resize:vertical;min-height:80px;margin-bottom:12px"></textarea>
+                    <button class="submit-btn" onclick="submitReview()">Submit Review</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab: Nearby Toilets -->
+        <div id="tab-nearbyToilets" class="tab-content hidden">
+            <div class="dashboard-section">
+                <h3>🚽 Find Nearby Toilets</h3>
+                <div class="planner-form">
+                    <div class="form-row">
+                        <select id="toiletLocation">
+                            <option>Pondicherry</option>
+                            <option>Coorg</option>
+                            <option>Jaipur</option>
+                            <option>Bangalore</option>
+                            <option>Chennai</option>
+                        </select>
+                        <select id="toiletType">
+                            <option>All Types</option>
+                            <option>Public Toilet</option>
+                            <option>Private/Paid</option>
+                            <option>Hotel/Restaurant</option>
+                            <option>Railway Station</option>
+                            <option>Bus Stand</option>
+                        </select>
+                    </div>
+                    <button class="submit-btn" style="margin-bottom:10px;" onclick="useCurrentLocation()">📍 Use My Current Location</button>
+                    <button class="submit-btn" onclick="findNearbyToilets()">Find Toilets</button>
+                    <div id="toiletResults" class="hidden" style="margin-top:20px"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Driver Dashboard -->
+    <div class="dashboard hidden" id="driverDashboard">
+        <h2>Driver Dashboard</h2>
+        
+        <!-- Stats -->
+        <div class="dashboard-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Your Rating</h4>
+                    <div class="value">⭐ 4.8</div>
+                    <p>125 rides</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Today's Earnings</h4>
+                    <div class="value">₹1,250</div>
+                    <p>5 rides</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="dashboard-section">
+            <h3>📱 Availability</h3>
+            <div class="dashboard-card">
+                <div class="availability-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="driverAvailability" checked onchange="toggleAvailability()">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="availability-status" id="availabilityText">You are ONLINE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ride Requests -->
+        <div class="dashboard-section">
+            <h3>📲 Ride Requests</h3>
+            <div id="rideRequests">
+                <div class="dashboard-card request-card">
+                    <h4>Priya S. - Sedan</h4>
+                    <p class="route">📍 Koramangala → Indiranagar</p>
+                    <p class="meta">🕐 Today, 2:30 PM</p>
+                    <p class="price">💰 ₹180</p>
+                    <div class="action-buttons">
+                        <button class="accept-btn" onclick="acceptRide(this)">Accept</button>
+                        <button class="decline-btn" onclick="declineRide(this)">Decline</button>
+                    </div>
+                </div>
+                <div class="dashboard-card request-card">
+                    <h4>Anjali M. - SUV</h4>
+                    <p class="route">📍 MG Road → Whitefield</p>
+                    <p class="meta">🕐 Today, 4:00 PM</p>
+                    <p class="price">💰 ₹350</p>
+                    <div class="action-buttons">
+                        <button class="accept-btn" onclick="acceptRide(this)">Accept</button>
+                        <button class="decline-btn" onclick="declineRide(this)">Decline</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Rides -->
+        <div class="dashboard-section">
+            <h3>🚙 My Rides</h3>
+            <div id="myRides">
+                <div class="dashboard-card completed-card">
+                    <h4>Completed Ride</h4>
+                    <p class="route">🕐 10:00 AM - Whitefield to Marathahalli</p>
+                    <p class="price">💰 ₹220 - Paid</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guide Dashboard -->
+    <div class="dashboard hidden" id="guideDashboard">
+        <h2>Guide Dashboard</h2>
+        
+        <!-- Stats -->
+        <div class="dashboard-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Your Rating</h4>
+                    <div class="value">⭐ 4.9</div>
+                    <p>89 tours</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Today's Earnings</h4>
+                    <div class="value">₹3,500</div>
+                    <p>4 tours</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Monthly</h4>
+                    <div class="value">₹1,25,000</div>
+                    <p>Great work!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="dashboard-section">
+            <h3>📱 Availability</h3>
+            <div class="dashboard-card">
+                <div class="availability-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="guideAvailability" checked onchange="toggleGuideAvailability()">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="availability-status" id="guideAvailabilityText">You are AVAILABLE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Requests -->
+        <div class="dashboard-section">
+            <h3>📋 Booking Requests</h3>
+            <div id="bookingRequests">
+                <div class="dashboard-card request-card">
+                    <h4>Jaipur Heritage Tour</h4>
+                    <p class="route">📍 Hawa Mahal, 9:00 AM</p>
+                    <p class="meta">👤 Sarah • 🕐 Tomorrow</p>
+                    <p class="price">💰 ₹2,500</p>
+                    <div class="action-buttons">
+                        <button class="accept-btn" onclick="acceptBooking(this)">Accept</button>
+                        <button class="decline-btn" onclick="declineBooking(this)">Decline</button>
+                    </div>
+                </div>
+                <div class="dashboard-card request-card">
+                    <h4>Coorg Nature Trek</h4>
+                    <p class="route">📍 Hotel, 6:00 AM</p>
+                    <p class="meta">👤 Priya • 🕐 20 March</p>
+                    <p class="price">💰 ₹4,000</p>
+                    <div class="action-buttons">
+                        <button class="accept-btn" onclick="acceptBooking(this)">Accept</button>
+                        <button class="decline-btn" onclick="declineBooking(this)">Decline</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Bookings -->
+        <div class="dashboard-section">
+            <h3>📅 My Bookings</h3>
+            <div id="myBookings">
+                <div class="dashboard-card completed-card">
+                    <h4>Amber Fort Tour</h4>
+                    <p class="route">🕐 9:00 AM - 2:00 PM</p>
+                    <p class="meta">👤 3 travelers</p>
+                    <p class="price">💰 ₹7,500 - Paid</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Tours -->
+        <div class="dashboard-section">
+            <h3>🏆 My Tours</h3>
+            <div class="tour-card">
+                <h4>Jaipur Heritage Tour</h4>
+                <p class="tour-meta">⭐ 4.9 • 67 reviews</p>
+                <p>Full day - Hawa Mahal, City Palace, Amber Fort</p>
+                <p class="price">₹2,500/person</p>
+            </div>
+            <div class="tour-card">
+                <h4>Coorg Nature Adventure</h4>
+                <p class="tour-meta">⭐ 4.8 • 45 reviews</p>
+                <p>2-day trek and coffee plantation</p>
+                <p class="price">₹4,000/person</p>
+            </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="dashboard-section">
+            <h3>💬 Reviews</h3>
+            <div id="guideReviews">
+                <div class="review-card">
+                    <h4>⭐⭐⭐⭐⭐</h4>
+                    <p>"Anjali was amazing! Very knowledgeable."</p>
+                    <small>- Sarah, Mumbai</small>
+                </div>
+                <div class="review-card">
+                    <h4>⭐⭐⭐⭐⭐</h4>
+                    <p>"Best tour experience ever!"</p>
+                    <small>- Priya, Bangalore</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize localStorage on page load
+        function initializeApp() {
+            if (!localStorage.currentUser) {
+                localStorage.currentUser = null;
+            }
+            if (!localStorage.users) {
+                localStorage.users = "[]";
+            }
+            if (!localStorage.trips) {
+                localStorage.trips = "[]";
+            }
+            if (!localStorage.userReviews) {
+                localStorage.userReviews = "[]";
+            }
+        }
+
+        // Load reviews from localStorage
+        function loadReviews() {
+            var reviews = JSON.parse(localStorage.userReviews || "[]");
+            var container = document.getElementById('reviewsList');
+            container.innerHTML = reviews.map(function(review) {
+                return '<div class="review-card"><h4>' + review.rating + '</h4><p>"' + review.text + '"</p><small>- ' + review.name + ' (' + review.service + ')</small></div>';
+            }).join('');
+        }
+
+        // Check if user is already logged in
+        function checkLoginStatus() {
+            var user = JSON.parse(localStorage.currentUser);
+            if (user) {
+                showDashboard(user.role);
+                document.getElementById('logoutBtn').classList.remove('hidden');
+            }
+        }
+
+        var currentRole = "";
+
+        // Show login page with selected role
+        function showLogin(role) {
+            currentRole = role;
+            document.getElementById('home').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            showLoginForm();
+        }
+
+        // Show signup form
+        function showSignup() {
+            document.getElementById('authTitle').textContent = "Create Account";
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('signupForm').classList.remove('hidden');
+        }
+
+        // Show login form
+        function showLoginForm() {
+            document.getElementById('authTitle').textContent = "Welcome Back";
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        }
+
+        // Show verification field based on role
+        function showVerificationField() {
+            var role = document.getElementById('signupRole').value;
+            var travelerField = document.getElementById('travelerVerification');
+            var driverField = document.getElementById('driverVerification');
+            var guideField = document.getElementById('guideVerification');
+            
+            // Hide all verification fields first
+            travelerField.classList.add('hidden');
+            driverField.classList.add('hidden');
+            guideField.classList.add('hidden');
+            
+            // Show appropriate verification field based on role
+            if (role === 'traveler') {
+                travelerField.classList.remove('hidden');
+            } else if (role === 'driver') {
+                driverField.classList.remove('hidden');
+            } else if (role === 'guide') {
+                guideField.classList.remove('hidden');
+            }
+        }
+
+        // Login function
+        function login() {
+            var email = document.getElementById('loginEmail').value.trim();
+            var password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                alert("Please fill in all fields!");
+                return;
+            }
+
+            var users = JSON.parse(localStorage.users);
+            var user = users.find(function(u) {
+                return u.email === email;
+            });
+
+            if (!user || user.password !== password) {
+                alert("Invalid email or password!");
+                return;
+            }
+
+            localStorage.currentUser = JSON.stringify({
+                email: user.email,
+                name: user.name,
+                role: user.role
+            });
+
+            document.getElementById('loginPage').classList.add('hidden');
+            showDashboard(user.role);
+        }
+
+        // Signup function
+        function signup() {
+            var name = document.getElementById('signupName').value.trim();
+            var email = document.getElementById('signupEmail').value.trim();
+            var phone = document.getElementById('signupPhone').value.trim();
+            var password = document.getElementById('signupPassword').value;
+            var confirmPassword = document.getElementById('signupConfirmPassword').value;
+            var role = document.getElementById('signupRole').value;
+
+            if (!name || !email || !phone || !password || password !== confirmPassword) {
+                alert("Please fill in all fields correctly!");
+                return;
+            }
+
+            // Validation for traveler - ID verification required
+            if (role === 'traveler') {
+                var travelerId = document.getElementById('signupTravelerId').value.trim();
+                if (!travelerId) {
+                    alert("Please enter your ID number for verification!");
+                    return;
+                }
+            }
+
+            // Validation for driver - driving license required
+            if (role === 'driver') {
+                var drivingLicense = document.getElementById('signupDrivingLicense').value.trim();
+                if (!drivingLicense) {
+                    alert("Please enter your Driving License number for verification!");
+                    return;
+                }
+            }
+
+            // Validation for guide - Aadhar card required
+            if (role === 'guide') {
+                var aadhar = document.getElementById('signupAadhar').value.trim();
+                if (!aadhar) {
+                    alert("Please enter your Aadhar Card number for verification!");
+                    return;
+                }
+            }
+
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters!");
+                return;
+            }
+
+            var users = JSON.parse(localStorage.users);
+            
+            if (users.find(function(u) {
+                return u.email === email;
+            })) {
+                alert("Email already exists!");
+                return;
+            }
+
+            // Get verification details
+            var travelerId = document.getElementById('signupTravelerId') ? document.getElementById('signupTravelerId').value.trim() : "";
+            var travelerIdType = document.getElementById('travelerIdType') ? document.getElementById('travelerIdType').value : "";
+            var drivingLicense = document.getElementById('signupDrivingLicense') ? document.getElementById('signupDrivingLicense').value.trim() : "";
+            var aadhar = document.getElementById('signupAadhar') ? document.getElementById('signupAadhar').value.trim() : "";
+
+            // Add new user
+            users.push({
+                name: name,
+                email: email,
+                phone: phone,
+                password: password,
+                role: role,
+                travelerId: travelerId,
+                travelerIdType: travelerIdType,
+                drivingLicense: drivingLicense,
+                aadhar: aadhar
+            });
+
+            localStorage.users = JSON.stringify(users);
+            localStorage.currentUser = JSON.stringify({
+                email: email,
+                name: name,
+                role: role
+            });
+
+            alert("Account created successfully!");
+            document.getElementById('loginPage').classList.add('hidden');
+            showDashboard(role);
+        }
+
+        // Show dashboard based on role
+        function showDashboard(role) {
+            document.getElementById(role + 'Dashboard').classList.remove('hidden');
+            document.getElementById('logoutBtn').classList.remove('hidden');
+            if (role === 'traveler') {
+                loadReviews();
+            }
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.currentUser = null;
+            var dashboards = ['travelerDashboard', 'driverDashboard', 'guideDashboard', 'loginPage', 'home'];
+            dashboards.forEach(function(id) {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById('home').classList.remove('hidden');
+            document.getElementById('logoutBtn').classList.add('hidden');
+        }
+
+        // Places data - Safe destinations with ratings
+        var placesData = {
+            "Pondicherry": {
+                "Nature": [
+                    { name: "Paradise Beach", rating: "⭐⭐⭐⭐⭐", count: 28, comment: "Beautiful!" },
+                    { name: "Auroville Gardens", rating: "⭐⭐⭐⭐", count: 42, comment: "Peaceful" }
+                ],
+                "Cafes": [
+                    { name: "Cafe des Arts", rating: "⭐⭐⭐⭐⭐", count: 56, comment: "Great!" },
+                    { name: "Coromandel Cafe", rating: "⭐⭐⭐⭐", count: 34, comment: "Nice" }
+                ],
+                "Adventure": [
+                    { name: "Scuba Diving", rating: "⭐⭐⭐⭐⭐", count: 19, comment: "Safe" },
+                    { name: "Surfing", rating: "⭐⭐⭐⭐", count: 23, comment: "Fun" }
+                ],
+                "Shopping": [
+                    { name: "Mission Street", rating: "⭐⭐⭐⭐", count: 67, comment: "Busy" },
+                    { name: "Sunday Market", rating: "⭐⭐⭐⭐⭐", count: 89, comment: "Bargains!" }
+                ]
+            },
+            "Coorg": {
+                "Nature": [
+                    { name: "Abbey Falls", rating: "⭐⭐⭐⭐⭐", count: 124, comment: "Must visit!" },
+                    { name: "Raja's Seat", rating: "⭐⭐⭐⭐", count: 98, comment: "Sunset!" }
+                ],
+                "Cafes": [
+                    { name: "Coffee Plantation", rating: "⭐⭐⭐⭐⭐", count: 58, comment: "Best coffee!" },
+                    { name: "Beans n Brews", rating: "⭐⭐⭐⭐", count: 41, comment: "Cozy" }
+                ],
+                "Adventure": [
+                    { name: "Tadiandamol Trek", rating: "⭐⭐⭐⭐⭐", count: 45, comment: "Safe" },
+                    { name: "River Rafting", rating: "⭐⭐⭐⭐", count: 32, comment: "Thrilling" }
+                ],
+                "Shopping": [
+                    { name: "Coorg Spice Market", rating: "⭐⭐⭐⭐", count: 73, comment: "Authentic" },
+                    { name: "Madikeri Shops", rating: "⭐⭐⭐⭐⭐", count: 89, comment: "Souvenirs" }
+                ]
+            },
+            "Jaipur": {
+                "Nature": [
+                    { name: "Sisodia Garden", rating: "⭐⭐⭐⭐", count: 45, comment: "Peaceful" },
+                    { name: "Kanak Vrindavan", rating: "⭐⭐⭐⭐⭐", count: 62, comment: "Beautiful" }
+                ],
+                "Cafes": [
+                    { name: "Tapri Central", rating: "⭐⭐⭐⭐⭐", count: 89, comment: "Chai!" },
+                    { name: "Wind View Cafe", rating: "⭐⭐⭐⭐", count: 67, comment: "Views" }
+                ],
+                "Adventure": [
+                    { name: "Fort Cycling", rating: "⭐⭐⭐⭐⭐", count: 38, comment: "Adventure" },
+                    { name: "Hot Air Balloon", rating: "⭐⭐⭐⭐⭐", count: 156, comment: "Unforgettable!" }
+                ],
+                "Shopping": [
+                    { name: "Bapu Bazaar", rating: "⭐⭐⭐⭐⭐", count: 234, comment: "Textiles!" },
+                    { name: "Johari Bazaar", rating: "⭐⭐⭐⭐", count: 187, comment: "Jewelry" }
+                ]
+            }
+        };
+
+        // Create trip and show recommendations
+        function createTrip() {
+            var destination = document.getElementById('tripDestination').value;
+            var interest = document.getElementById('tripInterest').value;
+            
+            var places = placesData[destination][interest];
+            var html = '<h3 style="color:#333;margin-bottom:15px">Safe Places in ' + destination + '</h3>';
+            
+            places.forEach(function(place) {
+                html += '<div class="place-card">' +
+                    '<h4>' + place.name + '</h4>' +
+                    '<p><span class="rating">' + place.rating + '</span> <span class="reviews-count">(' + place.count + ' reviews)</span></p>' +
+                    '<p class="comment">"' + place.comment + '"</p>' +
+                    '<span class="safe-badge">✓ Safe for women</span>' +
+                    '</div>';
+            });
+
+            document.getElementById('recommendations').innerHTML = html;
+            document.getElementById('recommendations').classList.remove('hidden');
+        }
+
+        // Submit review
+        function submitReview() {
+            var name = document.getElementById('reviewerName').value;
+            var text = document.getElementById('reviewText').value;
+            var service = document.getElementById('reviewService').value;
+            var rating = document.getElementById('reviewRating').value;
+
+            if (!name || !text) {
+                alert("Please fill in all fields!");
+                return;
+            }
+
+            var reviews = JSON.parse(localStorage.userReviews);
+            reviews.unshift({
+                name: name,
+                text: text,
+                service: service,
+                rating: rating
+            });
+
+            localStorage.userReviews = JSON.stringify(reviews);
+            loadReviews();
+
+            document.getElementById('reviewerName').value = "";
+            document.getElementById('reviewText').value = "";
+            
+            alert("Thank you for your review!");
+        }
+
+        // Driver availability toggle
+        function toggleAvailability() {
+            var checkbox = document.getElementById('driverAvailability');
+            var text = document.getElementById('availabilityText');
+            
+            if (checkbox.checked) {
+                text.textContent = "You are ONLINE";
+                text.className = "availability-status";
+            } else {
+                text.textContent = "You are OFFLINE";
+                text.className = "availability-status offline";
+            }
+        }
+
+        // Accept ride
+        function acceptRide(button) {
+            var card = button.closest('.dashboard-card');
+            alert("Ride accepted! Customer has been notified.");
+
+            var myRides = document.getElementById('myRides');
+            var newRide = document.createElement('div');
+            newRide.className = 'dashboard-card completed-card';
+            newRide.innerHTML = '<h4>Accepted</h4><p class="route">' + card.querySelector('.route').textContent + '</p><p class="price">Status: Arriving...</p>';
+            
+            myRides.insertBefore(newRide, myRides.firstChild);
+            card.remove();
+        }
+
+        // Decline ride
+        function declineRide(button) {
+            button.closest('.dashboard-card').remove();
+            alert("Ride declined.");
+        }
+
+        // Guide availability toggle
+        function toggleGuideAvailability() {
+            var checkbox = document.getElementById('guideAvailability');
+            var text = document.getElementById('guideAvailabilityText');
+            
+            if (checkbox.checked) {
+                text.textContent = "You are AVAILABLE";
+                text.className = "availability-status";
+            } else {
+                text.textContent = "You are UNAVAILABLE";
+                text.className = "availability-status offline";
+            }
+        }
+
+        // Accept booking
+        function acceptBooking(button) {
+            var card = button.closest('.dashboard-card');
+            alert("Booking accepted! Traveler has been notified.");
+
+            var myBookings = document.getElementById('myBookings');
+            var newBooking = document.createElement('div');
+            newBooking.className = 'dashboard-card completed-card';
+            newBooking.innerHTML = '<h4>Confirmed</h4><p class="route">' + card.querySelector('.route').textContent + '</p><p class="price">Status: Confirmed</p>';
+            
+            myBookings.insertBefore(newBooking, myBookings.firstChild);
+            card.remove();
+        }
+
+        // Decline booking
+        function declineBooking(button) {
+            button.closest('.dashboard-card').remove();
+            alert("Booking declined.");
+        }
+
+        // Tab Navigation for Traveler Dashboard
+        function showTravelerTab(tabName) {
+            // Hide all tab contents
+            var tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(function(content) {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active class from all tab buttons
+            var tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+            
+            // Add active class to clicked button (find it by onclick attribute)
+            var buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(function(btn) {
+                if (btn.getAttribute('onclick').includes(tabName)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Toilets data - nearby toilets information
+        var toiletsData = {
+            "Pondicherry": [
+                { name: "Paradise Beach Public Toilet", type: "Public Toilet", address: "Paradise Beach Road", distance: "0.5 km", rating: "⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "Promenade Beach Toilet", type: "Public Toilet", address: "Promenade Beach", distance: "1.2 km", rating: "⭐⭐⭐⭐⭐", clean: true, womenOnly: true },
+                { name: "Auroville Public Toilet", type: "Public Toilet", address: "Auroville Main Road", distance: "2.5 km", rating: "⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "Le Cafe Toilet", type: "Hotel/Restaurant", address: "Beach Road", distance: "0.8 km", rating: "⭐⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "Pondicherry Railway Station", type: "Railway Station", address: "Railway Station Road", distance: "3 km", rating: "⭐⭐⭐", clean: false, womenOnly: false }
+            ],
+            "Coorg": [
+                { name: "Madikeri Bus Stand Toilet", type: "Bus Stand", address: "Madikeri Bus Stand", distance: "0.3 km", rating: "⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "Abbey Falls Toilet", type: "Public Toilet", address: "Abbey Falls Road", distance: "5 km", rating: "⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "Raja's Seat Toilet", type: "Public Toilet", address: "Raja's Seat Garden", distance: "1 km", rating: "⭐⭐⭐⭐", clean: true, womenOnly: true },
+                { name: "Coorg Coffee Resort Toilet", type: "Hotel/Restaurant", address: "Coffee Plantations", distance: "4 km", rating: "⭐⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: " Kushalnagar Toilet", type: "Public Toilet", address: "Kushalnagar Main Road", distance: "8 km", rating: "⭐⭐⭐", clean: false, womenOnly: false }
+            ],
+            "Jaipur": [
+                { name: "Hawa Mahal Public Toilet", type: "Public Toilet", address: "Hawa Mahal Road", distance: "0.5 km", rating: "⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "City Palace Toilet", type: "Public Toilet", address: "City Palace Complex", distance: "1 km", rating: "⭐⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "Amber Fort Toilet", type: "Public Toilet", address: "Amber Fort Entrance", distance: "6 km", rating: "⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "Rajmandir Cinema Toilet", type: "Private/Paid", address: "C Scheme", distance: "2 km", rating: "⭐⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "Jaipur Railway Station", type: "Railway Station", address: "Railway Station Road", distance: "3 km", rating: "⭐⭐⭐", clean: false, womenOnly: false },
+                { name: "Jantar Mantar Toilet", type: "Public Toilet", address: "Jantar Mantar Road", distance: "1.5 km", rating: "⭐⭐⭐⭐", clean: true, womenOnly: true }
+            ],
+            "Bangalore": [
+                { name: "MG Road Public Toilet", type: "Public Toilet", address: "MG Road", distance: "0.5 km", rating: "⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "Koramangala Toilet", type: "Public Toilet", address: "Koramangala 5th Block", distance: "2 km", rating: "⭐⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "UB City Mall Toilet", type: "Private/Paid", address: "Vittal Mallya Road", distance: "1.5 km", rating: "⭐⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "Bangalore Railway Station", type: "Railway Station", address: "Railway Station Road", distance: "4 km", rating: "⭐⭐⭐", clean: false, womenOnly: false },
+                { name: "Majestic Bus Stand", type: "Bus Stand", address: "Shivaji Nagar", distance: "3 km", rating: "⭐⭐⭐", clean: false, womenOnly: false }
+            ],
+            "Chennai": [
+                { name: "Marina Beach Toilet", type: "Public Toilet", address: "Marina Beach Road", distance: "0.8 km", rating: "⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "T Nagar Public Toilet", type: "Public Toilet", address: "T Nagar", distance: "2 km", rating: "⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "Express Avenue Mall", type: "Private/Paid", address: "Royapettah", distance: "3 km", rating: "⭐⭐⭐⭐⭐", clean: true, womenOnly: false },
+                { name: "Chennai Central Railway", type: "Railway Station", address: "Broadway", distance: "4 km", rating: "⭐⭐⭐", clean: false, womenOnly: false },
+                { name: "Anna Square Toilet", type: "Public Toilet", address: "Anna Square", distance: "1.5 km", rating: "⭐⭐⭐⭐", clean: true, womenOnly: true }
+            ]
+        };
+
+        // Find nearby toilets function
+        function findNearbyToilets() {
+            var location = document.getElementById('toiletLocation').value;
+            var type = document.getElementById('toiletType').value;
+            
+            var toilets = toiletsData[location];
+            var filteredToilets = toilets;
+            
+            if (type !== "All Types") {
+                filteredToilets = toilets.filter(function(t) {
+                    return t.type === type;
+                });
+            }
+            
+            var html = '<h3 style="color:#333;margin-bottom:15px">🚽 Toilets in ' + location + '</h3>';
+            
+            if (filteredToilets.length === 0) {
+                html += '<p style="color:#666;padding:20px;text-align:center;">No toilets found for selected type.</p>';
+            } else {
+                filteredToilets.forEach(function(toilet) {
+                    var badges = '';
+                    if (toilet.clean) {
+                        badges += '<span class="clean-badge">✓ Clean</span>';
+                    }
+                    if (toilet.womenOnly) {
+                        badges += '<span class="women-only-badge">👩 Women Only</span>';
+                    }
+                    
+                    html += '<div class="toilet-card">' +
+                        '<h4>' + toilet.name + '</h4>' +
+                        '<p class="toilet-type">' + toilet.type + '</p>' +
+                        '<p class="toilet-address">📍 ' + toilet.address + '</p>' +
+                        '<p class="toilet-distance">📏 ' + toilet.distance + ' away</p>' +
+                        '<p class="toilet-rating">' + toilet.rating + '</p>' +
+                        badges +
+                        '</div>';
+                });
+            }
+            
+            document.getElementById('toiletResults').innerHTML = html;
+            document.getElementById('toiletResults').classList.remove('hidden');
+        }
+
+        // Use current location function
+        function useCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        var lat = position.coords.latitude;
+                        var lon = position.coords.longitude;
+                        
+                        // Approximate city coordinates (India)
+                        var cities = [
+                            { name: "Bangalore", lat: 12.9716, lon: 77.5946 },
+                            { name: "Chennai", lat: 13.0827, lon: 80.2707 },
+                            { name: "Jaipur", lat: 26.9124, lon: 75.7873 },
+                            { name: "Pondicherry", lat: 11.9416, lon: 79.8083 },
+                            { name: "Coorg", lat: 12.3375, lon: 75.8069 }
+                        ];
+                        
+                        // Find nearest city
+                        var nearestCity = cities[0];
+                        var minDistance = Infinity;
+                        
+                        cities.forEach(function(city) {
+                            var distance = Math.sqrt(Math.pow(city.lat - lat, 2) + Math.pow(city.lon - lon, 2));
+                            if (distance < minDistance) {
+                                minDistance = distance;
+                                nearestCity = city;
+                            }
+                        });
+                        
+                        // Set the dropdown to the nearest city
+                        document.getElementById('toiletLocation').value = nearestCity.name;
+                        
+                        alert("Location detected! Found nearest city: " + nearestCity.name);
+                        
+                        // Automatically find toilets for the detected location
+                        findNearbyToilets();
+                    },
+                    function(error) {
+                        alert("Unable to get your location. Please check your browser permissions.");
+                    }
+                );
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        // Initialize app on load
+        initializeApp();
+        checkLoginStatus();
+    </script>
+
+</body>
+</html>
